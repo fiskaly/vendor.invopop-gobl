@@ -26,6 +26,14 @@ type Registration struct {
 	Page     string        `json:"page,omitempty" jsonschema:"title=Page"`
 	Entry    string        `json:"entry,omitempty" jsonschema:"title=Entry"`
 	Other    string        `json:"other,omitempty" jsonschema:"title=Other"`
+	// LiquidationState indicates whether the company is in liquidation. Used by
+	// Italian FatturaPA as <StatoLiquidazione> with values "LS" (in liquidation)
+	// or "LN" (not in liquidation).
+	LiquidationState string `json:"liquidation_state,omitempty" jsonschema:"title=Liquidation State"`
+	// SoleShareholder indicates the company's shareholder configuration. Used by
+	// Italian FatturaPA as <SocioUnico> with values "SU" (sole shareholder) or
+	// "SM" (multiple shareholders).
+	SoleShareholder string `json:"sole_shareholder,omitempty" jsonschema:"title=Sole Shareholder"`
 }
 
 // Normalize ensures the registration is in a canonical format.
@@ -43,6 +51,8 @@ func (r *Registration) Normalize() {
 	r.Page = cbc.NormalizeString(r.Page)
 	r.Entry = cbc.NormalizeString(r.Entry)
 	r.Other = cbc.NormalizeString(r.Other)
+	r.LiquidationState = cbc.NormalizeString(r.LiquidationState)
+	r.SoleShareholder = cbc.NormalizeString(r.SoleShareholder)
 }
 
 func registrationRules() *rules.Set {
